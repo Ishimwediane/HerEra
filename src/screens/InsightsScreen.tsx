@@ -1,16 +1,27 @@
 import React from 'react';
-import { View, Text, ScrollView } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { PieChart, TrendingUp, AlertCircle, Heart } from 'lucide-react-native';
+import { useNavigation } from '@react-navigation/native';
 import Card from '../components/Card';
 
 export default function InsightsScreen() {
+  const navigation = useNavigation<any>();
+
   return (
     <SafeAreaView className="flex-1 bg-background">
       <ScrollView className="flex-1 px-4 pt-4" showsVerticalScrollIndicator={false}>
-        <View className="mb-6">
-          <Text className="text-3xl font-bold text-text">Insights</Text>
-          <Text className="text-muted text-sm">Understanding your body's patterns.</Text>
+        <View className="flex-row justify-between items-center mb-6">
+          <View>
+            <Text className="text-3xl font-bold text-text">Insights</Text>
+            <Text className="text-muted text-sm">Understanding your body's patterns.</Text>
+          </View>
+          <TouchableOpacity 
+            onPress={() => navigation.navigate('Profile')}
+            className="w-12 h-12 rounded-full bg-primary-light items-center justify-center border-2 border-white shadow-sm"
+          >
+            <Text className="text-primary font-bold text-lg">S</Text>
+          </TouchableOpacity>
         </View>
 
         {/* Big Sister Tip */}
@@ -102,7 +113,7 @@ export default function InsightsScreen() {
             </View>
           </View>
         </Card>
-        
+        <View className="h-20" />
       </ScrollView>
     </SafeAreaView>
   );

@@ -2,6 +2,7 @@ import React, { useState, useRef } from 'react';
 import { View, Text, TextInput, TouchableOpacity, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Send, Bot, Sparkles, Heart, Info, AlertTriangle } from 'lucide-react-native';
+import { useNavigation } from '@react-navigation/native';
 
 interface Message {
   id: string;
@@ -10,6 +11,7 @@ interface Message {
 }
 
 export default function SupportScreen() {
+  const navigation = useNavigation<any>();
   const [messages, setMessages] = useState<Message[]>([
     {
       id: '1',
@@ -45,7 +47,7 @@ export default function SupportScreen() {
     setInput('');
     setIsTyping(true);
 
-    // Mock AI response with more supportive "Big Sister" tone
+    // Mock AI response
     setTimeout(() => {
       let aiText = "I hear you, and it's completely normal to feel this way. Many young women experience this during their cycle. Remember, your feelings are valid and you are not alone.";
       
@@ -69,20 +71,29 @@ export default function SupportScreen() {
         keyboardVerticalOffset={Platform.OS === 'ios' ? 90 : 0}
       >
         {/* Header */}
-        <View className="flex-row items-center px-4 py-4 bg-white border-b border-gray-100 shadow-sm">
-          <View className="relative">
-            <View className="w-12 h-12 rounded-full bg-primary-light items-center justify-center">
-              <Bot color="#F472B6" size={28} />
+        <View className="flex-row items-center justify-between px-4 py-4 bg-white border-b border-gray-100 shadow-sm">
+          <View className="flex-row items-center">
+            <View className="relative">
+              <View className="w-12 h-12 rounded-full bg-primary-light items-center justify-center">
+                <Bot color="#F472B6" size={28} />
+              </View>
+              <View className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-white" />
             </View>
-            <View className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-white" />
-          </View>
-          <View className="ml-3">
-            <Text className="text-xl font-bold text-text">Big Sister AI</Text>
-            <View className="flex-row items-center">
-              <View className="w-2 h-2 rounded-full bg-primary mr-1" />
-              <Text className="text-xs text-muted font-medium">Listening to you</Text>
+            <View className="ml-3">
+              <Text className="text-xl font-bold text-text">Big Sister AI</Text>
+              <View className="flex-row items-center">
+                <View className="w-2 h-2 rounded-full bg-primary mr-1" />
+                <Text className="text-xs text-muted font-medium">Listening to you</Text>
+              </View>
             </View>
           </View>
+          
+          <TouchableOpacity 
+            onPress={() => navigation.navigate('Profile')}
+            className="w-10 h-10 rounded-full bg-primary-light items-center justify-center border-2 border-white shadow-sm"
+          >
+            <Text className="text-primary font-bold text-sm">S</Text>
+          </TouchableOpacity>
         </View>
 
         <ScrollView 
@@ -178,4 +189,3 @@ export default function SupportScreen() {
     </SafeAreaView>
   );
 }
-

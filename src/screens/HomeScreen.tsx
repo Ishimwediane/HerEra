@@ -2,9 +2,11 @@ import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Sparkles, Calendar as CalendarIcon, Activity, Plus } from 'lucide-react-native';
+import { useNavigation } from '@react-navigation/native';
 import Card from '../components/Card';
 
 export default function HomeScreen() {
+  const navigation = useNavigation<any>();
   const [mode, setMode] = useState<'Avoid Pregnancy' | 'Try for Baby'>('Avoid Pregnancy');
 
   const days = [
@@ -26,9 +28,12 @@ export default function HomeScreen() {
             <Text className="text-muted text-sm font-medium">Good morning,</Text>
             <Text className="text-3xl font-bold text-text">Sarah</Text>
           </View>
-          <View className="w-12 h-12 rounded-full bg-primary-light items-center justify-center">
+          <TouchableOpacity 
+            onPress={() => navigation.navigate('Profile')}
+            className="w-12 h-12 rounded-full bg-primary-light items-center justify-center border-2 border-white shadow-sm"
+          >
             <Text className="text-primary font-bold text-lg">S</Text>
-          </View>
+          </TouchableOpacity>
         </View>
 
         {/* Mode Toggle */}

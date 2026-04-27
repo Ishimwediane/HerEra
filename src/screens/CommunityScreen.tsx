@@ -2,9 +2,11 @@ import React, { useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Heart, MessageSquare, Shield, PenTool } from 'lucide-react-native';
+import { useNavigation } from '@react-navigation/native';
 import Card from '../components/Card';
 
 export default function CommunityScreen() {
+  const navigation = useNavigation<any>();
   const [activeCategory, setActiveCategory] = useState('All');
 
   const categories = ['All', 'Period Talk', 'Emotional Support', 'Pregnancy', 'Wellness'];
@@ -39,9 +41,17 @@ export default function CommunityScreen() {
   return (
     <SafeAreaView className="flex-1 bg-background">
       <ScrollView className="flex-1 px-4 pt-4" showsVerticalScrollIndicator={false}>
-        <View className="mb-6">
-          <Text className="text-3xl font-bold text-text">Community</Text>
-          <Text className="text-muted text-sm">A safe, private space to share and learn.</Text>
+        <View className="flex-row justify-between items-center mb-6">
+          <View>
+            <Text className="text-3xl font-bold text-text">Community</Text>
+            <Text className="text-muted text-sm">A safe, private space to share and learn.</Text>
+          </View>
+          <TouchableOpacity 
+            onPress={() => navigation.navigate('Profile')}
+            className="w-12 h-12 rounded-full bg-primary-light items-center justify-center border-2 border-white shadow-sm"
+          >
+            <Text className="text-primary font-bold text-lg">S</Text>
+          </TouchableOpacity>
         </View>
 
         {/* Hotline Banner */}
@@ -111,7 +121,7 @@ export default function CommunityScreen() {
             </Card>
           ))}
         </View>
-        <View className="h-10" />
+        <View className="h-24" />
       </ScrollView>
     </SafeAreaView>
   );
